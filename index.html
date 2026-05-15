@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>霸王餐 & 试吃官 - 美团</title>
+<style>
+:root {
+  --c-red:         #FF3A53;
+  --c-red-deep:    #FF0020;
+  --c-red-dark:    #8D0113;
+  --c-cta-from:    #CA0B23;
+  --c-cta-to:      #40030B;
+  --c-cta-orange-from: #FFBE02;
+  --c-cta-orange-to:   #FF8C03;
+  --c-pink-top:    #FF2B6A;
+  --c-pink-bot:    #FF84A8;
+  --c-pink-mid:    #FB7182;
+  --c-pink-light:  #FFD6DB;
+  --c-pink-pale:   #FFC2C2;
+  --c-bg-soft:     #FFF6F6;
+  --c-bg-list:     #F5F5F5;
+  --c-bg-progress: #F6F6F6;
+  --c-bg-cashback: #FFECEE;
+  --c-toast-bg:    #232526;
+  --c-success-green: #0BB927;
+
+  --z-toast:       100;
+  --z-overlay:     1000;
+  --c-text:        #232526;
+  --c-text-muted:  rgba(35, 37, 38, 0.6);
+  --c-orange:      #FF7700;
+  --c-orange-bd:   #FFD5AA;
+
+  --r-2:  2px;
+  --r-8:  8px;
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-24: 24px;
+
+  --shadow-card: 0 4px 40px 10px rgba(0,0,0,0.02);
+
+  --font-cn: 'PingFang SC', -apple-system, 'Microsoft YaHei', sans-serif;
+  --font-display: 'TT ZhiHei CHS Variable', 'PingFang SC', -apple-system, 'Microsoft YaHei', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--font-cn); -webkit-font-smoothing: antialiased; color: var(--c-text); }
+body { background: #1a1a1a; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+button { font-family: inherit; cursor: pointer; border: none; padding: 0; background: none; }
+ul { list-style: none; }
+img { display: block; }
+
+/* ===== Phone Frame ===== */
+.phone-frame {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Disable browser scroll anchoring — we compensate manually in JS for cross-browser consistency */
+  overflow-anchor: none;
+  background: linear-gradient(180deg, var(--c-pink-top) 0%, var(--c-pink-bot) 100%);
+  -webkit-overflow-scrolling: touch;
+}
+.phone-frame::-webkit-scrollbar { display: none; }
+.phone-frame { scrollbar-width: none; }
+
+/* ===== Status Bar ===== */
+.status-bar {
+  height: 64px;
+  padding: 21px 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: #000;
+}
+.status-bar__time {
+  font-family: 'SF Pro Text', -apple-system, var(--font-cn);
+  letter-spacing: -0.4px;
+}
+.status-bar__icons {
+  display: flex; align-items: center; gap: 6px;
+}
+.sb-signal {
+  display: inline-flex; align-items: flex-end; gap: 2px; height: 12px;
+}
+.sb-signal i {
+  width: 3px; background: #000; border-radius: 0.5px;
+}
+.sb-signal i:nth-child(1) { height: 4px; }
+.sb-signal i:nth-child(2) { height: 6px; }
+.sb-signal i:nth-child(3) { height: 9px; }
+.sb-signal i:nth-child(4) { height: 12px; }
+.sb-wifi { width: 16px; height: 12px; fill: #000; }
+.sb-battery {
+  width: 26px; height: 13px;
+  border: 1px solid #000;
+  border-radius: 3px;
+  position: relative;
+  padding: 1px;
+}
+.sb-battery::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 3px;
+  width: 2px;
+  height: 5px;
+  background: #000;
+  border-radius: 0 1px 1px 0;
+}
+.sb-battery i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 1px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 0 16px;
+}
+.hero__top {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero__back {
+  width: 24px; height: 24px;
+  flex-shrink: 0;
+}
+.hero__title {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+}
+.hero__rules {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: var(--r-12);
+  padding: 4px 8px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--c-text-muted);
+  line-height: 1;
+}
+.hero-banner {
+  margin-top: 24px;
+  width: 370px;
+  height: 86px;
+}
+.hero-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== Rules Card ===== */
+.rules-card {
+  width: 370px;
+  margin: 24px auto 0;
+  padding: 16px;
+  background: #fff;
+  border-radius: var(--r-24);
+  box-shadow: var(--shadow-card);
+}
+.rules-card__title-img {
+  width: 108px;
+  height: auto;
+  display: block;
+}
+.rules-card__steps {
+  display: flex;
+  gap: 16px;
+  margin: 8px 0 8px;
+  padding-top: 8px; /* space for badges */
+}
+.step {
+  position: relative;
+  flex: 1;
+  height: 104px;
+  border-radius: var(--r-16);
+  border: 0.5px solid;
+  background: linear-gradient(180deg, var(--c-bg-soft) 0%, rgba(255, 255, 255, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+}
+.step[data-step="1"] { border-color: var(--c-pink-pale); }
+.step[data-step="2"] { border-color: var(--c-pink-mid); }
+.step[data-step="3"] { border-color: var(--c-red-deep); }
+.step__badge {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 10px;
+  height: 16px;
+  border-radius: var(--r-8);
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+.step[data-step="1"] .step__badge { background: linear-gradient(90deg, var(--c-pink-light), var(--c-pink-mid)); }
+.step[data-step="2"] .step__badge { background: linear-gradient(90deg, var(--c-pink-mid), var(--c-red-deep)); }
+.step[data-step="3"] .step__badge { background: linear-gradient(90deg, var(--c-red-deep), var(--c-red-dark)); }
+.step__icon {
+  width: 32px;
+  height: 32px;
+}
+.step__name {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.15;
+}
+.step__desc {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-text-muted);
+  line-height: 1.1;
+}
+.step__reward {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.step[data-step="1"] .step__reward { color: var(--c-pink-mid); }
+.step[data-step="2"] .step__reward { color: var(--c-red-deep); }
+.step[data-step="3"] .step__reward { color: var(--c-red-dark); }
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(90deg, var(--c-cta-from), var(--c-cta-to));
+  border-radius: var(--r-16);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.54px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* ===== Rules Card: variant switching ===== */
+.rules-card { transition: opacity 150ms ease; }
+.rules-card[data-transitioning="true"] { opacity: 0; }
+.rules-card[data-variant="not-joined"] .rules-card__joined-view { display: none; }
+.rules-card[data-variant="joined"] .rules-card__not-joined-view { display: none; }
+
+/* ===== Joined view: cashback bar (A) ===== */
+.cashback-bar {
+  position: relative;
+  height: 80px;
+  background: var(--c-bg-cashback);
+  border-radius: var(--r-16);
+  padding: 12px 16px;
+}
+.cashback-bar__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.45;
+}
+.cashback-bar__value {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-red);
+  line-height: 1.35;
+}
+.cashback-bar__sub {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-text-muted);
+  line-height: 1.45;
+}
+.cashback-bar__cta {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  height: 40px;
+  padding: 0 16px;
+  background: linear-gradient(90deg, var(--c-cta-from), var(--c-cta-to));
+  border-radius: var(--r-16);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.54px;
+  line-height: 40px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ===== Joined view: progress section (B) ===== */
+.progress-section {
+  margin-top: 8px;
+  height: 168px;
+  background: linear-gradient(180deg, var(--c-bg-soft) 0%, rgba(255,255,255,0) 100%);
+  border-radius: var(--r-16);
+  padding: 16px;
+  position: relative;
+}
+.progress-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 16px;
+}
+.progress-section__title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.45;
+}
+.progress-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--c-text-muted);
+  line-height: 1.45;
+}
+.progress-section__link svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.progress-grid {
+  margin-top: 12px;
+  display: flex;
+  gap: 17px;
+  height: 64px;
+}
+.progress-cell {
+  width: 64px;
+  height: 64px;
+  background: var(--c-bg-progress);
+  border-radius: var(--r-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+.progress-cell__num {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-red);
+  line-height: 1.35;
+}
+.progress-cell__label {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-text-muted);
+  line-height: 1.45;
+}
+
+.pool-info-bar {
+  margin-top: 12px;
+  height: 40px;
+  width: 306px;
+  background: var(--c-bg-progress);
+  border-radius: var(--r-8);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-text-muted);
+  line-height: 1.45;
+}
+.pool-info-bar__num {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-red);
+  line-height: 1.35;
+  margin: 0 2px;
+}
+.pool-info-bar__detail {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+.pool-info-bar__detail svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* ===== Merchant List ===== */
+.merchant-list {
+  margin-top: 24px;
+  background: var(--c-bg-list);
+  border-top-left-radius: var(--r-24);
+  border-top-right-radius: var(--r-24);
+  padding: 16px 16px 16px;
+  min-height: 200px;
+}
+.list-header__count {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.15;
+}
+.list-header__count strong {
+  font-size: 18px;
+  color: var(--c-red);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.list-header__remaining {
+  margin-top: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--c-text-muted);
+  line-height: 1.45;
+}
+.list-header__remaining strong {
+  color: var(--c-red);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sort-tabs {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.sort-tabs::-webkit-scrollbar { display: none; }
+.sort-tab {
+  flex-shrink: 0;
+  width: 60px;
+  height: 24px;
+  padding: 4px 8px;
+  border-radius: 8px 8px 0 0;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--c-text-muted);
+  line-height: 1.45;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+}
+.sort-tab[data-tab="cashback"] {
+  width: 96px;
+  justify-content: flex-start;
+}
+.sort-tab[data-active="true"] {
+  font-weight: 600;
+  color: var(--c-text);
+  position: relative;
+}
+.sort-tab[data-active="true"]::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  background: var(--c-red);
+  border-radius: 1px;
+}
+.sort-tab__hot {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--c-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: var(--r-8);
+  line-height: 1;
+}
+
+.merchant-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+  transition: opacity 150ms ease;
+}
+.merchant-cards[data-sorting="true"] { opacity: 0; }
+
+/* scroll-margin to keep list off the absolute top when scrolled into view */
+.merchant-list { scroll-margin-top: 16px; }
+
+/* ===== Merchant Card ===== */
+.merchant-card {
+  position: relative;
+  background: #fff;
+  border-radius: var(--r-16);
+  padding: 16px;
+  overflow: hidden;
+}
+.merchant-card__head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;
+}
+.merchant-card__thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-8);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.merchant-card__info {
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+}
+.merchant-card__meta { margin-top: 20px; }
+.merchant-card__delivery { margin-top: 4px; }
+.merchant-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.15;
+  padding-right: 56px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.merchant-card__meta {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--c-text-muted);
+  line-height: 1.1;
+  align-items: center;
+}
+.merchant-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-orange);
+  font-weight: 600;
+}
+.merchant-card__rating img { width: 12px; height: 12px; }
+.merchant-card__delivery {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--c-text-muted);
+  line-height: 1.1;
+}
+.merchant-card__delivery-left {
+  display: inline-flex; gap: 8px;
+}
+.merchant-card__delivery-right {
+  display: inline-flex; gap: 8px;
+}
+.merchant-card__method {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 2px 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--c-orange);
+  border: 0.5px solid var(--c-orange-bd);
+  border-radius: var(--r-2);
+}
+.merchant-card__method[data-self-delivery="true"] {
+  color: var(--c-text-muted);
+  border-color: rgba(35, 37, 38, 0.3);
+}
+
+.merchant-card__tags {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.merchant-card__tags-left {
+  display: flex;
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.activity-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: var(--r-2);
+  border: 0.5px solid;
+  background: var(--c-bg-soft);
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+.activity-tag strong {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.activity-tag[data-kind="bawang"] { border-color: var(--c-pink-mid); color: var(--c-pink-mid); }
+.activity-tag[data-kind="bawang"] strong { color: var(--c-pink-mid); }
+.activity-tag[data-kind="shichi"] { border-color: var(--c-red-deep); color: var(--c-red-deep); }
+.activity-tag[data-kind="shichi"] strong { color: var(--c-red-deep); }
+.activity-tag[data-kind="pool"] { border-color: var(--c-red-dark); color: var(--c-red-dark); }
+.activity-tag[data-kind="pool"] strong { color: var(--c-red-dark); }
+
+.savings-pill {
+  flex-shrink: 0;
+  padding: 2px 4px;
+  background: linear-gradient(90deg, var(--c-pink-mid), var(--c-red-deep));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--r-2);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.merchant-card__dishes {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+.dish {
+  width: 102px;
+  flex-shrink: 0;
+}
+.dish__img {
+  width: 102px;
+  height: 64px;
+  border-radius: var(--r-8);
+  object-fit: cover;
+}
+.dish__name {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dish__price {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  color: var(--c-red);
+  font-weight: 600;
+}
+.dish__price-symbol {
+  font-size: 11px;
+  line-height: 1.1;
+}
+.dish__price-value {
+  font-size: 14px;
+  line-height: 1.15;
+  margin-left: 1px;
+}
+.dish__price-suffix {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-left: 4px;
+  color: var(--c-red);
+}
+
+.merchant-card__footer {
+  margin-top: 8px;
+  height: 24px;
+  background: linear-gradient(90deg, #FFF6F6 0%, #FFFEFE 100%);
+  border-radius: var(--r-8);
+  padding: 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.merchant-card__quota {
+  font-size: 11px;
+  color: var(--c-text-muted);
+  line-height: 1.1;
+}
+.merchant-card__quota .num {
+  margin: 0 4px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.merchant-card__quota strong {
+  color: var(--c-red);
+  font-weight: 600;
+}
+.merchant-card__quota .slash {
+  color: var(--c-text-muted);
+  font-weight: 400;
+}
+
+.btn-sign-up {
+  background: linear-gradient(90deg, var(--c-cta-from), var(--c-cta-to));
+  color: #fff;
+  border-radius: var(--r-8);
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ===== Toast overlay (auto-dismiss, no backdrop) =====
+   position: fixed so the toast stays pinned to the visible viewport
+   regardless of phone-frame scroll. JS sets top/left from the phone-frame's
+   getBoundingClientRect at show time. */
+.toast-overlay {
+  position: fixed;
+  /* top and left set by JS at show time */
+  width: 370px;
+  height: 64px;
+  background: var(--c-toast-bg);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.95);
+  pointer-events: none;
+  z-index: var(--z-toast);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+.toast-overlay[data-visible="true"] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition-timing-function: ease-out;
+}
+.toast-overlay__content {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-family: var(--font-cn);
+}
+
+/* ===== Modal overlay (slides up from bottom, click backdrop to dismiss) ===== */
+.phone-frame[data-scroll-locked="true"] { overflow: hidden; }
+
+.modal-overlay {
+  position: fixed;
+  /* JS sets top/left/width/height from phone-frame's bounding rect on show */
+  z-index: var(--z-overlay);
+}
+.modal-overlay[hidden] { display: none; }
+
+.modal-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+.modal-overlay__sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 768px;
+  max-height: 100%;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  transform: translateY(100%);
+  transition: transform 250ms ease-out;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 16px;
+}
+.modal-overlay__sheet::-webkit-scrollbar { display: none; }
+.modal-overlay__sheet { scrollbar-width: none; }
+
+.modal-overlay[data-visible="true"] .modal-overlay__backdrop { opacity: 1; }
+.modal-overlay[data-visible="true"] .modal-overlay__sheet { transform: translateY(0); }
+
+.modal-overlay[data-closing="true"] .modal-overlay__backdrop {
+  transition-duration: 200ms;
+  transition-timing-function: ease-in;
+  opacity: 0;
+}
+.modal-overlay[data-closing="true"] .modal-overlay__sheet {
+  transition-duration: 200ms;
+  transition-timing-function: ease-in;
+  transform: translateY(100%);
+}
+
+/* ===== Rules modal content ===== */
+.rules-modal__title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.rules-modal__title h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.54px;
+  color: var(--c-text);
+}
+.rules-modal__title p {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--c-text-muted);
+}
+
+.rule-section { margin-bottom: 16px; }
+.rule-section__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 16px;
+}
+.rule-section__bar {
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.rule-section[data-section="bawang"] .rule-section__bar { background: linear-gradient(180deg, #FFD6DB, #FB7182); }
+.rule-section[data-section="shichi"] .rule-section__bar { background: linear-gradient(180deg, #FB7182, #FF0020); }
+.rule-section[data-section="pool"]   .rule-section__bar { background: linear-gradient(180deg, #FF0020, #8D0113); }
+.rule-section[data-section="tip"]    .rule-section__bar { background: var(--c-text); }
+.rule-section__title h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--c-text);
+}
+.rule-section__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--c-bg-progress);
+  border-radius: 8px;
+}
+.rule-item__num {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+  flex-shrink: 0;
+}
+.rule-section[data-section="bawang"] .rule-item__num { background: linear-gradient(180deg, #FFD6DB, #FB7182); }
+.rule-section[data-section="shichi"] .rule-item__num { background: linear-gradient(180deg, #FB7182, #FF0020); }
+.rule-section[data-section="pool"]   .rule-item__num { background: linear-gradient(180deg, #FF0020, #8D0113); }
+.rule-item__text {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--c-text-muted);
+  flex: 1;
+  min-width: 0;
+}
+.rule-item__text strong {
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.prize-pool-box {
+  background: var(--c-bg-cashback);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+.prize-pool-box__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.45;
+}
+.prize-pool-box__amount {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-red);
+  line-height: 1.35;
+}
+.prize-pool-box__sub {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-text-muted);
+  line-height: 1.45;
+}
+
+.tip-list {
+  list-style: disc;
+  padding-left: 16px;
+  margin-top: 8px;
+}
+.tip-list li {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--c-text-muted);
+}
+
+/* ===== merchant-card status: signed / ordered / reviewed / sharing / reward_received ===== */
+.merchant-card__quota--signed,
+.merchant-card__quota--ordered,
+.merchant-card__quota--reviewed,
+.merchant-card__quota--sharing,
+.merchant-card__quota--reward-received { display: none; }
+.btn-sign-up__text--signed,
+.btn-sign-up__text--ordered,
+.btn-sign-up__text--reviewed,
+.btn-sign-up__text--sharing,
+.btn-sign-up__text--reward-received { display: none; }
+
+/* signed */
+.merchant-card[data-status="signed"] .merchant-card__quota--not-signed { display: none; }
+.merchant-card[data-status="signed"] .merchant-card__quota--signed { display: inline; }
+.merchant-card[data-status="signed"] .btn-sign-up__text--not-signed { display: none; }
+.merchant-card[data-status="signed"] .btn-sign-up__text--signed { display: inline; }
+
+/* ordered */
+.merchant-card[data-status="ordered"] .merchant-card__quota--not-signed { display: none; }
+.merchant-card[data-status="ordered"] .merchant-card__quota--ordered { display: inline; }
+.merchant-card[data-status="ordered"] .btn-sign-up__text--not-signed { display: none; }
+.merchant-card[data-status="ordered"] .btn-sign-up__text--ordered { display: inline; }
+
+/* reviewed (评价但未优质评价) */
+.merchant-card[data-status="reviewed"] .merchant-card__quota--not-signed { display: none; }
+.merchant-card[data-status="reviewed"] .merchant-card__quota--reviewed { display: inline; }
+.merchant-card[data-status="reviewed"] .btn-sign-up__text--not-signed { display: none; }
+.merchant-card[data-status="reviewed"] .btn-sign-up__text--reviewed { display: inline; }
+
+/* sharing (已参与瓜分) */
+.merchant-card[data-status="sharing"] .merchant-card__quota--not-signed { display: none; }
+.merchant-card[data-status="sharing"] .merchant-card__quota--sharing { display: inline; }
+.merchant-card[data-status="sharing"] .btn-sign-up__text--not-signed { display: none; }
+.merchant-card[data-status="sharing"] .btn-sign-up__text--sharing { display: inline; }
+
+/* signed + ordered + reviewed share the orange CTA gradient
+   (sharing breaks out — see below) */
+.merchant-card[data-status="signed"] .btn-sign-up,
+.merchant-card[data-status="ordered"] .btn-sign-up,
+.merchant-card[data-status="reviewed"] .btn-sign-up {
+  background: linear-gradient(90deg, var(--c-cta-orange-from), var(--c-cta-orange-to));
+}
+
+/* reward_received (奖池奖励已到账) */
+.merchant-card[data-status="reward_received"] .merchant-card__quota--not-signed { display: none; }
+.merchant-card[data-status="reward_received"] .merchant-card__quota--reward-received { display: inline; }
+.merchant-card[data-status="reward_received"] .btn-sign-up__text--not-signed { display: none; }
+.merchant-card[data-status="reward_received"] .btn-sign-up__text--reward-received { display: inline; }
+
+/* sharing + reward_received CTA: outlined red instead of filled */
+.merchant-card[data-status="sharing"] .btn-sign-up,
+.merchant-card[data-status="reward_received"] .btn-sign-up {
+  background: transparent;
+  border: 1px solid var(--c-red);
+  color: var(--c-red);
+}
+
+.merchant-card__quota--signed .quota-active,
+.merchant-card__quota--ordered .quota-active,
+.merchant-card__quota--reviewed .quota-active {
+  margin-left: 8px;
+  color: var(--c-red);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* sharing quota: single all-red span, no muted prefix, no inner gap */
+.merchant-card__quota--sharing {
+  color: var(--c-red);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* reward_received quota: green prefix + green active value */
+.merchant-card__quota--reward-received {
+  color: var(--c-success-green);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.1;
+}
+.merchant-card__quota--reward-received .quota-active {
+  margin-left: 8px;
+  color: var(--c-success-green);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* states variants — placeholders for future frames */
+.merchant-card[data-status="signed"] .btn-sign-up::after,
+.merchant-card[data-status="ordered"] .btn-sign-up::after,
+.merchant-card[data-status="reviewed"] .btn-sign-up::after,
+.merchant-card[data-status="sharing"] .btn-sign-up::after,
+.merchant-card[data-status="reward_received"] .btn-sign-up::after {
+  /* reserved for future state styling */
+}
+</style>
+</head>
+<body>
+<div class="phone-frame">
+
+  <!-- Status Bar -->
+  <header class="status-bar" role="banner">
+    <div class="status-bar__time">9:41</div>
+    <div class="status-bar__icons" aria-hidden="true">
+      <span class="sb-signal"><i></i><i></i><i></i><i></i></span>
+      <svg class="sb-wifi" viewBox="0 0 16 12"><path d="M8 11.5l1.8-2.3c-1.1-.8-2.5-.8-3.6 0L8 11.5zM2 4.3l1.5 1.9c2.7-2 6.3-2 9 0L14 4.3C10.5 1.6 5.5 1.6 2 4.3zm2.4 3.1L6 9.3c1.2-.8 2.8-.8 4 0l1.6-1.9c-2.1-1.5-4.9-1.5-7 0z"/></svg>
+      <div class="sb-battery"><i></i></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__top">
+      <button class="hero__back" aria-label="返回">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M7.24322 12.5769C7.08748 12.4238 7 12.2163 7 12C7 11.7837 7.08748 11.5762 7.24322 11.4231L15.5599 3.25982C15.636 3.17962 15.7278 3.11529 15.8299 3.07067C15.9319 3.02605 16.042 3.00206 16.1537 3.00013C16.2653 2.99819 16.3763 3.01836 16.4798 3.05941C16.5834 3.10047 16.6774 3.16158 16.7564 3.2391C16.8354 3.31662 16.8976 3.40895 16.9395 3.5106C16.9813 3.61225 17.0018 3.72112 16.9999 3.83073C16.9979 3.94034 16.9735 4.04844 16.928 4.14857C16.8825 4.24871 16.817 4.33883 16.7353 4.41357L9.00635 12L16.7353 19.5864C16.817 19.6612 16.8825 19.7513 16.928 19.8514C16.9735 19.9516 16.9979 20.0597 16.9999 20.1693C17.0018 20.2789 16.9813 20.3878 16.9395 20.4894C16.8976 20.591 16.8354 20.6834 16.7564 20.7609C16.6774 20.8384 16.5834 20.8995 16.4798 20.9406C16.3763 20.9816 16.2653 21.0018 16.1537 20.9999C16.042 20.9979 15.9319 20.974 15.8299 20.9293C15.7278 20.8847 15.636 20.8204 15.5599 20.7402L7.24322 12.5769Z" fill="white"/>
+        </svg>
+      </button>
+      <h1 class="hero__title">霸王餐 &amp; 试吃官</h1>
+      <span class="hero__rules">详细规则</span>
+    </div>
+    <div class="hero-banner">
+      <img class="hero-banner__img"
+           src="assets/banners/head-banner.png"
+           alt="下单试吃得返现 - 报名享折扣 · 评价再返现 · 晒图瓜分奖池">
+    </div>
+  </section>
+
+  <!-- Rules Card (variant: not-joined | joined) -->
+  <section class="rules-card" data-variant="not-joined">
+    <img class="rules-card__title-img" src="assets/banners/activity-title.png" alt="奖励节节高">
+
+    <ul class="rules-card__steps">
+      <li class="step" data-step="1">
+        <div class="step__badge">STEP 1</div>
+        <img class="step__icon" src="assets/icons/step-01-icon.png" alt="">
+        <div class="step__name">霸王餐</div>
+        <div class="step__desc">报名并完成订单</div>
+        <div class="step__reward">返实付x%</div>
+      </li>
+      <li class="step" data-step="2">
+        <div class="step__badge">STEP 2</div>
+        <img class="step__icon" src="assets/icons/step-02-icon.png" alt="">
+        <div class="step__name">试吃官</div>
+        <div class="step__desc">下单后任意评价</div>
+        <div class="step__reward">再返实付y%</div>
+      </li>
+      <li class="step" data-step="3">
+        <div class="step__badge">STEP 3</div>
+        <img class="step__icon" src="assets/icons/step-03-icon.png" alt="">
+        <div class="step__name">优质评价</div>
+        <div class="step__desc">20字 + 一张图</div>
+        <div class="step__reward">瓜分z万奖池</div>
+      </li>
+    </ul>
+
+    <!-- Not-joined view: 去报名 主 CTA -->
+    <div class="rules-card__not-joined-view">
+      <button class="btn-primary btn-join-activity">去报名</button>
+    </div>
+
+    <!-- Joined view: cashback bar + progress section -->
+    <div class="rules-card__joined-view">
+      <div class="cashback-bar">
+        <div class="cashback-bar__label">本月累计已返</div>
+        <div class="cashback-bar__value">¥<span data-bind="cashbackTotal">48.6</span></div>
+        <div class="cashback-bar__sub">含霸王餐返现 ¥<span data-bind="cashbackBawang">32.0</span> + 试吃官返现 ¥<span data-bind="cashbackShichi">16.6</span></div>
+        <button class="cashback-bar__cta" data-action="withdraw">提现</button>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-section__header">
+          <h3 class="progress-section__title">我的参与进度</h3>
+          <a class="progress-section__link" data-action="open-participation" href="#">
+            参与记录
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.2 1.2l4.6 4.6c.1.1.2.2.2.4s-.1.3-.2.4L4.2 11l-.8-.8 4.2-4.2L3.4 2l.8-.8z"/></svg>
+          </a>
+        </div>
+        <div class="progress-grid">
+          <div class="progress-cell">
+            <div class="progress-cell__num" data-bind="waitOrder">2</div>
+            <div class="progress-cell__label">待下单</div>
+          </div>
+          <div class="progress-cell">
+            <div class="progress-cell__num" data-bind="waitReview">1</div>
+            <div class="progress-cell__label">待评价</div>
+          </div>
+          <div class="progress-cell">
+            <div class="progress-cell__num" data-bind="waitReward">1</div>
+            <div class="progress-cell__label">待发奖</div>
+          </div>
+          <div class="progress-cell">
+            <div class="progress-cell__num" data-bind="rewarded">3</div>
+            <div class="progress-cell__label">已发奖</div>
+          </div>
+        </div>
+        <div class="pool-info-bar">
+          您已参与瓜分奖池<span class="pool-info-bar__num" data-bind="poolJoinCount">2</span>次，本周预计可分<span class="pool-info-bar__num">¥<span data-bind="poolEstimate">12.3</span></span>
+          <a class="pool-info-bar__detail" data-action="open-pool-detail" href="#">
+            详情
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.2 1.2l4.6 4.6c.1.1.2.2.2.4s-.1.3-.2.4L4.2 11l-.8-.8 4.2-4.2L3.4 2l.8-.8z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Merchant List -->
+  <section class="merchant-list">
+    <div class="list-header">
+      <div class="list-header__count">已有 <strong>186</strong> 商家可报名</div>
+      <div class="list-header__remaining">今日还可报名 <strong data-bind="remainingTodaySignups">3</strong> 次</div>
+    </div>
+
+    <nav class="sort-tabs" role="tablist">
+      <button class="sort-tab" role="tab" data-tab="comprehensive" data-active="true">综合排序</button>
+      <button class="sort-tab" role="tab" data-tab="cashback">返现最高 <span class="sort-tab__hot">HOT</span></button>
+      <button class="sort-tab" role="tab" data-tab="distance">距离最近</button>
+      <button class="sort-tab" role="tab" data-tab="rating">评分最高</button>
+      <button class="sort-tab" role="tab" data-tab="sales">销量最高</button>
+      <button class="sort-tab" role="tab" data-tab="rewards">瓜分奖池</button>
+    </nav>
+
+    <ul class="merchant-cards">
+
+      <!-- Merchant 01: 库迪咖啡 -->
+      <li class="merchant-card" data-status="not_signed" data-merchant-id="merchant-01">
+        <div class="merchant-card__head">
+          <img class="merchant-card__thumb" src="assets/merchants/merchant-01-cover.png" alt="库迪咖啡">
+          <div class="merchant-card__info">
+            <div class="merchant-card__name">库迪咖啡（望京店）</div>
+            <div class="merchant-card__meta">
+              <span class="merchant-card__rating">
+                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.394 1.605C5.618 1.0665 6.382 1.0665 6.606 1.605L7.647 4.108L10.349 4.325C10.931 4.3715 11.167 5.0975 10.7235 5.4775L8.665 7.241L9.2935 9.8775C9.429 10.4455 8.8115 10.894 8.3135 10.59L6 9.177L3.6865 10.59C3.1885 10.894 2.571 10.445 2.7065 9.8775L3.335 7.241L1.2765 5.4775C0.833001 5.0975 1.069 4.3715 1.651 4.325L4.353 4.108L5.394 1.605Z" fill="#FF7700"/></svg>
+                4.8
+              </span>
+              <span>月售 200+</span>
+              <span>人均 ¥19</span>
+            </div>
+            <div class="merchant-card__delivery">
+              <span class="merchant-card__delivery-left">
+                <span>起送 ¥20</span><span>免配送费</span>
+              </span>
+              <span class="merchant-card__delivery-right">
+                <span>3km</span><span>30分钟</span>
+              </span>
+            </div>
+          </div>
+          <span class="merchant-card__method">美团快送</span>
+        </div>
+
+        <div class="merchant-card__tags">
+          <div class="merchant-card__tags-left">
+            <span class="activity-tag" data-kind="bawang">霸王餐<strong>返15%</strong></span>
+            <span class="activity-tag" data-kind="shichi">试吃官<strong>再返10%</strong></span>
+            <span class="activity-tag" data-kind="pool">优质评价<strong>瓜分奖池</strong></span>
+          </div>
+          <span class="savings-pill">立省 ¥7.5</span>
+        </div>
+
+        <div class="merchant-card__dishes">
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-01-dish-01.png" alt="生椰拿铁">
+            <div class="dish__name">生椰拿铁</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">16.9</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-01-dish-02.png" alt="橙C美式">
+            <div class="dish__name">橙C美式</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">19</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-01-dish-03.png" alt="卡布奇诺">
+            <div class="dish__name">卡布奇诺</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">18</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+        </div>
+
+        <div class="merchant-card__footer">
+          <span class="merchant-card__quota merchant-card__quota--not-signed">本场剩<span class="num"><strong>12</strong><span class="slash">/30</span></span>个名额</span><span class="merchant-card__quota merchant-card__quota--signed">报名已生效<span class="quota-active">30分钟内下单</span></span><span class="merchant-card__quota merchant-card__quota--ordered">完成评价立省<span class="quota-active" data-bind-savings>¥0</span></span><span class="merchant-card__quota merchant-card__quota--reviewed">评价20字+1张图<span class="quota-active">参与瓜分奖池！</span></span><span class="merchant-card__quota merchant-card__quota--sharing">已参与瓜分奖池！！周一发放</span><span class="merchant-card__quota merchant-card__quota--reward-received">已到账<span class="quota-active" data-bind-savings>¥0</span></span>
+          <button class="btn-sign-up"><span class="btn-sign-up__text--not-signed">立即报名</span><span class="btn-sign-up__text--signed">去下单</span><span class="btn-sign-up__text--ordered">去评价</span><span class="btn-sign-up__text--reviewed">再次评价</span><span class="btn-sign-up__text--sharing">查看进度</span><span class="btn-sign-up__text--reward-received">再来一单</span></button>
+        </div>
+      </li>
+
+      <!-- Merchant 02: 海底捞外送 -->
+      <li class="merchant-card" data-status="not_signed" data-merchant-id="merchant-02">
+        <div class="merchant-card__head">
+          <img class="merchant-card__thumb" src="assets/merchants/merchant-02-cover.png" alt="海底捞外送">
+          <div class="merchant-card__info">
+            <div class="merchant-card__name">海底捞外送（三里屯店）</div>
+            <div class="merchant-card__meta">
+              <span class="merchant-card__rating">
+                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.394 1.605C5.618 1.0665 6.382 1.0665 6.606 1.605L7.647 4.108L10.349 4.325C10.931 4.3715 11.167 5.0975 10.7235 5.4775L8.665 7.241L9.2935 9.8775C9.429 10.4455 8.8115 10.894 8.3135 10.59L6 9.177L3.6865 10.59C3.1885 10.894 2.571 10.445 2.7065 9.8775L3.335 7.241L1.2765 5.4775C0.833001 5.0975 1.069 4.3715 1.651 4.325L4.353 4.108L5.394 1.605Z" fill="#FF7700"/></svg>
+                4.9
+              </span>
+              <span>月售 999+</span>
+              <span>人均 ¥158</span>
+            </div>
+            <div class="merchant-card__delivery">
+              <span class="merchant-card__delivery-left">
+                <span>起送 ¥100</span><span>免配送费</span>
+              </span>
+              <span class="merchant-card__delivery-right">
+                <span>1.2km</span><span>45分钟</span>
+              </span>
+            </div>
+          </div>
+          <span class="merchant-card__method" data-self-delivery="true">商家自配</span>
+        </div>
+
+        <div class="merchant-card__tags">
+          <div class="merchant-card__tags-left">
+            <span class="activity-tag" data-kind="bawang">霸王餐<strong>返8%</strong></span>
+            <span class="activity-tag" data-kind="shichi">试吃官<strong>再返6%</strong></span>
+            <span class="activity-tag" data-kind="pool">优质评价<strong>瓜分奖池</strong></span>
+          </div>
+          <span class="savings-pill">立省 ¥22.1</span>
+        </div>
+
+        <div class="merchant-card__dishes">
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-02-dish-01.png" alt="番茄锅底">
+            <div class="dish__name">番茄锅底</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">39</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-02-dish-02.png" alt="肥牛拼盘">
+            <div class="dish__name">肥牛拼盘</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">68</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-02-dish-03.png" alt="捞派毛肚">
+            <div class="dish__name">捞派毛肚</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">32</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+        </div>
+
+        <div class="merchant-card__footer">
+          <span class="merchant-card__quota merchant-card__quota--not-signed">本场剩<span class="num"><strong>1</strong><span class="slash">/20</span></span>个名额</span><span class="merchant-card__quota merchant-card__quota--signed">报名已生效<span class="quota-active">30分钟内下单</span></span><span class="merchant-card__quota merchant-card__quota--ordered">完成评价立省<span class="quota-active" data-bind-savings>¥0</span></span><span class="merchant-card__quota merchant-card__quota--reviewed">评价20字+1张图<span class="quota-active">参与瓜分奖池！</span></span><span class="merchant-card__quota merchant-card__quota--sharing">已参与瓜分奖池！！周一发放</span><span class="merchant-card__quota merchant-card__quota--reward-received">已到账<span class="quota-active" data-bind-savings>¥0</span></span>
+          <button class="btn-sign-up"><span class="btn-sign-up__text--not-signed">立即报名</span><span class="btn-sign-up__text--signed">去下单</span><span class="btn-sign-up__text--ordered">去评价</span><span class="btn-sign-up__text--reviewed">再次评价</span><span class="btn-sign-up__text--sharing">查看进度</span><span class="btn-sign-up__text--reward-received">再来一单</span></button>
+        </div>
+      </li>
+
+      <!-- Merchant 03: 瑞幸咖啡 -->
+      <li class="merchant-card" data-status="not_signed" data-merchant-id="merchant-03">
+        <div class="merchant-card__head">
+          <img class="merchant-card__thumb" src="assets/merchants/merchant-03-cover.png" alt="瑞幸咖啡">
+          <div class="merchant-card__info">
+            <div class="merchant-card__name">瑞幸咖啡（中关村店）</div>
+            <div class="merchant-card__meta">
+              <span class="merchant-card__rating">
+                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.394 1.605C5.618 1.0665 6.382 1.0665 6.606 1.605L7.647 4.108L10.349 4.325C10.931 4.3715 11.167 5.0975 10.7235 5.4775L8.665 7.241L9.2935 9.8775C9.429 10.4455 8.8115 10.894 8.3135 10.59L6 9.177L3.6865 10.59C3.1885 10.894 2.571 10.445 2.7065 9.8775L3.335 7.241L1.2765 5.4775C0.833001 5.0975 1.069 4.3715 1.651 4.325L4.353 4.108L5.394 1.605Z" fill="#FF7700"/></svg>
+                4.8
+              </span>
+              <span>月售 5000+</span>
+              <span>人均 ¥22</span>
+            </div>
+            <div class="merchant-card__delivery">
+              <span class="merchant-card__delivery-left">
+                <span>起送 ¥15</span><span>免配送费</span>
+              </span>
+              <span class="merchant-card__delivery-right">
+                <span>0.8km</span><span>25分钟</span>
+              </span>
+            </div>
+          </div>
+          <span class="merchant-card__method">美团快送</span>
+        </div>
+
+        <div class="merchant-card__tags">
+          <div class="merchant-card__tags-left">
+            <span class="activity-tag" data-kind="bawang">霸王餐<strong>返20%</strong></span>
+          </div>
+          <span class="savings-pill">立省 ¥4.4</span>
+        </div>
+
+        <div class="merchant-card__dishes">
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-03-dish-01.png" alt="生椰丝绒拿铁">
+            <div class="dish__name">生椰丝绒拿铁</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">14</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-03-dish-02.png" alt="标准美式">
+            <div class="dish__name">标准美式</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">9.9</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-03-dish-03.png" alt="草莓拿铁">
+            <div class="dish__name">草莓拿铁</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">18</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+        </div>
+
+        <div class="merchant-card__footer">
+          <span class="merchant-card__quota merchant-card__quota--not-signed">本场剩<span class="num"><strong>8</strong><span class="slash">/100</span></span>个名额</span><span class="merchant-card__quota merchant-card__quota--signed">报名已生效<span class="quota-active">30分钟内下单</span></span><span class="merchant-card__quota merchant-card__quota--ordered">完成评价立省<span class="quota-active" data-bind-savings>¥0</span></span><span class="merchant-card__quota merchant-card__quota--reviewed">评价20字+1张图<span class="quota-active">参与瓜分奖池！</span></span><span class="merchant-card__quota merchant-card__quota--sharing">已参与瓜分奖池！！周一发放</span><span class="merchant-card__quota merchant-card__quota--reward-received">已到账<span class="quota-active" data-bind-savings>¥0</span></span>
+          <button class="btn-sign-up"><span class="btn-sign-up__text--not-signed">立即报名</span><span class="btn-sign-up__text--signed">去下单</span><span class="btn-sign-up__text--ordered">去评价</span><span class="btn-sign-up__text--reviewed">再次评价</span><span class="btn-sign-up__text--sharing">查看进度</span><span class="btn-sign-up__text--reward-received">再来一单</span></button>
+        </div>
+      </li>
+
+      <!-- Merchant 04: 西贝莜面村 -->
+      <li class="merchant-card" data-status="not_signed" data-merchant-id="merchant-04">
+        <div class="merchant-card__head">
+          <img class="merchant-card__thumb" src="assets/merchants/merchant-04-cover.png" alt="西贝莜面村">
+          <div class="merchant-card__info">
+            <div class="merchant-card__name">西贝莜面村（蓝色港湾店）</div>
+            <div class="merchant-card__meta">
+              <span class="merchant-card__rating">
+                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.394 1.605C5.618 1.0665 6.382 1.0665 6.606 1.605L7.647 4.108L10.349 4.325C10.931 4.3715 11.167 5.0975 10.7235 5.4775L8.665 7.241L9.2935 9.8775C9.429 10.4455 8.8115 10.894 8.3135 10.59L6 9.177L3.6865 10.59C3.1885 10.894 2.571 10.445 2.7065 9.8775L3.335 7.241L1.2765 5.4775C0.833001 5.0975 1.069 4.3715 1.651 4.325L4.353 4.108L5.394 1.605Z" fill="#FF7700"/></svg>
+                4.7
+              </span>
+              <span>月售 800+</span>
+              <span>人均 ¥85</span>
+            </div>
+            <div class="merchant-card__delivery">
+              <span class="merchant-card__delivery-left">
+                <span>起送 ¥50</span><span>配送 ¥3</span>
+              </span>
+              <span class="merchant-card__delivery-right">
+                <span>2.4km</span><span>40分钟</span>
+              </span>
+            </div>
+          </div>
+          <span class="merchant-card__method">美团快送</span>
+        </div>
+
+        <div class="merchant-card__tags">
+          <div class="merchant-card__tags-left">
+            <span class="activity-tag" data-kind="bawang">霸王餐<strong>返10%</strong></span>
+            <span class="activity-tag" data-kind="shichi">试吃官<strong>再返8%</strong></span>
+            <span class="activity-tag" data-kind="pool">优质评价<strong>瓜分奖池</strong></span>
+          </div>
+          <span class="savings-pill">立省 ¥15.3</span>
+        </div>
+
+        <div class="merchant-card__dishes">
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-04-dish-01.png" alt="莜面鱼鱼">
+            <div class="dish__name">莜面鱼鱼</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">38</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-04-dish-02.png" alt="肉夹馍套餐">
+            <div class="dish__name">肉夹馍套餐</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">28</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-04-dish-03.png" alt="羊肉串拼盘">
+            <div class="dish__name">羊肉串拼盘</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">58</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+        </div>
+
+        <div class="merchant-card__footer">
+          <span class="merchant-card__quota merchant-card__quota--not-signed">本场剩<span class="num"><strong>19</strong><span class="slash">/50</span></span>个名额</span><span class="merchant-card__quota merchant-card__quota--signed">报名已生效<span class="quota-active">30分钟内下单</span></span><span class="merchant-card__quota merchant-card__quota--ordered">完成评价立省<span class="quota-active" data-bind-savings>¥0</span></span><span class="merchant-card__quota merchant-card__quota--reviewed">评价20字+1张图<span class="quota-active">参与瓜分奖池！</span></span><span class="merchant-card__quota merchant-card__quota--sharing">已参与瓜分奖池！！周一发放</span><span class="merchant-card__quota merchant-card__quota--reward-received">已到账<span class="quota-active" data-bind-savings>¥0</span></span>
+          <button class="btn-sign-up"><span class="btn-sign-up__text--not-signed">立即报名</span><span class="btn-sign-up__text--signed">去下单</span><span class="btn-sign-up__text--ordered">去评价</span><span class="btn-sign-up__text--reviewed">再次评价</span><span class="btn-sign-up__text--sharing">查看进度</span><span class="btn-sign-up__text--reward-received">再来一单</span></button>
+        </div>
+      </li>
+
+      <!-- Merchant 05: 麦当劳 -->
+      <li class="merchant-card" data-status="not_signed" data-merchant-id="merchant-05">
+        <div class="merchant-card__head">
+          <img class="merchant-card__thumb" src="assets/merchants/merchant-05-cover.png" alt="麦当劳">
+          <div class="merchant-card__info">
+            <div class="merchant-card__name">麦当劳（国贸店）</div>
+            <div class="merchant-card__meta">
+              <span class="merchant-card__rating">
+                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.394 1.605C5.618 1.0665 6.382 1.0665 6.606 1.605L7.647 4.108L10.349 4.325C10.931 4.3715 11.167 5.0975 10.7235 5.4775L8.665 7.241L9.2935 9.8775C9.429 10.4455 8.8115 10.894 8.3135 10.59L6 9.177L3.6865 10.59C3.1885 10.894 2.571 10.445 2.7065 9.8775L3.335 7.241L1.2765 5.4775C0.833001 5.0975 1.069 4.3715 1.651 4.325L4.353 4.108L5.394 1.605Z" fill="#FF7700"/></svg>
+                4.6
+              </span>
+              <span>月售 3000+</span>
+              <span>人均 ¥32</span>
+            </div>
+            <div class="merchant-card__delivery">
+              <span class="merchant-card__delivery-left">
+                <span>起送 ¥25</span><span>免配送费</span>
+              </span>
+              <span class="merchant-card__delivery-right">
+                <span>1.5km</span><span>20分钟</span>
+              </span>
+            </div>
+          </div>
+          <span class="merchant-card__method">美团快送</span>
+        </div>
+
+        <div class="merchant-card__tags">
+          <div class="merchant-card__tags-left">
+            <span class="activity-tag" data-kind="bawang">霸王餐<strong>返12%</strong></span>
+            <span class="activity-tag" data-kind="shichi">试吃官<strong>再返5%</strong></span>
+          </div>
+          <span class="savings-pill">立省 ¥5.4</span>
+        </div>
+
+        <div class="merchant-card__dishes">
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-05-dish-01.png" alt="麦辣鸡腿堡套餐">
+            <div class="dish__name">麦辣鸡腿堡套餐</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">32</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-05-dish-02.png" alt="六块麦乐鸡">
+            <div class="dish__name">六块麦乐鸡</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">19</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-05-dish-03.png" alt="巧克力新地">
+            <div class="dish__name">巧克力新地</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">8.5</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+        </div>
+
+        <div class="merchant-card__footer">
+          <span class="merchant-card__quota merchant-card__quota--not-signed">本场剩<span class="num"><strong>57</strong><span class="slash">/80</span></span>个名额</span><span class="merchant-card__quota merchant-card__quota--signed">报名已生效<span class="quota-active">30分钟内下单</span></span><span class="merchant-card__quota merchant-card__quota--ordered">完成评价立省<span class="quota-active" data-bind-savings>¥0</span></span><span class="merchant-card__quota merchant-card__quota--reviewed">评价20字+1张图<span class="quota-active">参与瓜分奖池！</span></span><span class="merchant-card__quota merchant-card__quota--sharing">已参与瓜分奖池！！周一发放</span><span class="merchant-card__quota merchant-card__quota--reward-received">已到账<span class="quota-active" data-bind-savings>¥0</span></span>
+          <button class="btn-sign-up"><span class="btn-sign-up__text--not-signed">立即报名</span><span class="btn-sign-up__text--signed">去下单</span><span class="btn-sign-up__text--ordered">去评价</span><span class="btn-sign-up__text--reviewed">再次评价</span><span class="btn-sign-up__text--sharing">查看进度</span><span class="btn-sign-up__text--reward-received">再来一单</span></button>
+        </div>
+      </li>
+
+      <!-- Merchant 06: 喜茶 -->
+      <li class="merchant-card" data-status="not_signed" data-merchant-id="merchant-06">
+        <div class="merchant-card__head">
+          <img class="merchant-card__thumb" src="assets/merchants/merchant-06-cover.png" alt="喜茶">
+          <div class="merchant-card__info">
+            <div class="merchant-card__name">喜茶（朝阳大悦城店）</div>
+            <div class="merchant-card__meta">
+              <span class="merchant-card__rating">
+                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.394 1.605C5.618 1.0665 6.382 1.0665 6.606 1.605L7.647 4.108L10.349 4.325C10.931 4.3715 11.167 5.0975 10.7235 5.4775L8.665 7.241L9.2935 9.8775C9.429 10.4455 8.8115 10.894 8.3135 10.59L6 9.177L3.6865 10.59C3.1885 10.894 2.571 10.445 2.7065 9.8775L3.335 7.241L1.2765 5.4775C0.833001 5.0975 1.069 4.3715 1.651 4.325L4.353 4.108L5.394 1.605Z" fill="#FF7700"/></svg>
+                4.9
+              </span>
+              <span>月售 1500+</span>
+              <span>人均 ¥28</span>
+            </div>
+            <div class="merchant-card__delivery">
+              <span class="merchant-card__delivery-left">
+                <span>起送 ¥20</span><span>免配送费</span>
+              </span>
+              <span class="merchant-card__delivery-right">
+                <span>4.1km</span><span>35分钟</span>
+              </span>
+            </div>
+          </div>
+          <span class="merchant-card__method">美团快送</span>
+        </div>
+
+        <div class="merchant-card__tags">
+          <div class="merchant-card__tags-left">
+            <span class="activity-tag" data-kind="bawang">霸王餐<strong>返10%</strong></span>
+            <span class="activity-tag" data-kind="shichi">试吃官<strong>再返8%</strong></span>
+            <span class="activity-tag" data-kind="pool">优质评价<strong>瓜分奖池</strong></span>
+          </div>
+          <span class="savings-pill">立省 ¥6.2</span>
+        </div>
+
+        <div class="merchant-card__dishes">
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-06-dish-01.png" alt="多肉葡萄">
+            <div class="dish__name">多肉葡萄</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">28</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-06-dish-02.png" alt="芝芝莓莓">
+            <div class="dish__name">芝芝莓莓</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">32</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+          <div class="dish">
+            <img class="dish__img" src="assets/merchants/dishes/merchant-06-dish-03.png" alt="栀子奶绿">
+            <div class="dish__name">栀子奶绿</div>
+            <div class="dish__price"><span class="dish__price-symbol">¥</span><span class="dish__price-value">22</span><span class="dish__price-suffix">到手价</span></div>
+          </div>
+        </div>
+
+        <div class="merchant-card__footer">
+          <span class="merchant-card__quota merchant-card__quota--not-signed">本场剩<span class="num"><strong>4</strong><span class="slash">/40</span></span>个名额</span><span class="merchant-card__quota merchant-card__quota--signed">报名已生效<span class="quota-active">30分钟内下单</span></span><span class="merchant-card__quota merchant-card__quota--ordered">完成评价立省<span class="quota-active" data-bind-savings>¥0</span></span><span class="merchant-card__quota merchant-card__quota--reviewed">评价20字+1张图<span class="quota-active">参与瓜分奖池！</span></span><span class="merchant-card__quota merchant-card__quota--sharing">已参与瓜分奖池！！周一发放</span><span class="merchant-card__quota merchant-card__quota--reward-received">已到账<span class="quota-active" data-bind-savings>¥0</span></span>
+          <button class="btn-sign-up"><span class="btn-sign-up__text--not-signed">立即报名</span><span class="btn-sign-up__text--signed">去下单</span><span class="btn-sign-up__text--ordered">去评价</span><span class="btn-sign-up__text--reviewed">再次评价</span><span class="btn-sign-up__text--sharing">查看进度</span><span class="btn-sign-up__text--reward-received">再来一单</span></button>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- Auto-dismiss toast overlay (order / future variants) -->
+  <div class="toast-overlay" data-toast-type="order" role="status" aria-live="polite">
+    <div class="toast-overlay__content">正在前往「下单页」……</div>
+  </div>
+
+  <!-- Rules modal (slide-up bottom sheet) -->
+  <div class="modal-overlay" data-modal-type="rules" hidden>
+    <div class="modal-overlay__backdrop" data-action="close-modal"></div>
+    <div class="modal-overlay__sheet" role="dialog" aria-labelledby="rules-modal-title">
+      <header class="rules-modal__title">
+        <h2 id="rules-modal-title">活动规则</h2>
+        <p>下单试吃得返现 · 三阶玩法</p>
+      </header>
+
+      <section class="rule-section" data-section="bawang">
+        <div class="rule-section__title">
+          <span class="rule-section__bar" aria-hidden="true"></span>
+          <h3>霸王餐</h3>
+        </div>
+        <ul class="rule-section__items">
+          <li class="rule-item">
+            <div class="rule-item__num">1</div>
+            <p class="rule-item__text">用户浏览可报名商家，选择心仪门店并<strong>免费报名</strong>。</p>
+          </li>
+          <li class="rule-item">
+            <div class="rule-item__num">2</div>
+            <p class="rule-item__text">报名后 30 分钟内须下单，否则名额释放。</p>
+          </li>
+          <li class="rule-item">
+            <div class="rule-item__num">3</div>
+            <p class="rule-item__text">订单完成后，返现<strong>订单实付金额的x%</strong>（每店比例不同，详见商家卡片）。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rule-section" data-section="shichi">
+        <div class="rule-section__title">
+          <span class="rule-section__bar" aria-hidden="true"></span>
+          <h3>试吃官</h3>
+        </div>
+        <ul class="rule-section__items">
+          <li class="rule-item">
+            <div class="rule-item__num">1</div>
+            <p class="rule-item__text">霸王餐完成后，对该笔订单进行<strong>任意评价</strong>即可解锁试吃官身份。</p>
+          </li>
+          <li class="rule-item">
+            <div class="rule-item__num">2</div>
+            <p class="rule-item__text">除享受霸王餐返现外，<strong>再返实付金额的y%</strong>。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rule-section" data-section="pool">
+        <div class="rule-section__title">
+          <span class="rule-section__bar" aria-hidden="true"></span>
+          <h3>优质评价 · 瓜分奖池</h3>
+        </div>
+        <div class="prize-pool-box">
+          <div class="prize-pool-box__label">本期奖池（每周一开奖）</div>
+          <div class="prize-pool-box__amount">¥38,000</div>
+          <div class="prize-pool-box__sub">当前预估参与人数5,283人 · 实时累加中</div>
+        </div>
+        <ul class="rule-section__items">
+          <li class="rule-item">
+            <div class="rule-item__num">1</div>
+            <p class="rule-item__text">评价内容需<strong>不少于20字+至少1张图</strong>，方可参与瓜分。</p>
+          </li>
+          <li class="rule-item">
+            <div class="rule-item__num">2</div>
+            <p class="rule-item__text">奖金以当期订单收入按一定比例发放，<strong>实时累加</strong>。</p>
+          </li>
+          <li class="rule-item">
+            <div class="rule-item__num">3</div>
+            <p class="rule-item__text">下一周<strong>周一</strong>开奖，奖金自动发放至账户。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rule-section" data-section="tip">
+        <div class="rule-section__title">
+          <span class="rule-section__bar" aria-hidden="true"></span>
+          <h3>温馨提示</h3>
+        </div>
+        <ul class="tip-list">
+          <li>同一活动每日报名次数有限（默认3次/天）</li>
+          <li>恶意刷单、虚假评价将取消资格并追回返现</li>
+          <li>最终解释权归美团外卖所有</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const state = {
+    userJoined: false,
+    joinedCount: 186,             // total merchants in the activity — STATIC, never changes
+    remainingTodaySignups: 3,     // user's remaining daily signup quota — decrements per signup, capped at 0
+    userPoolShare: 0,
+    userProgress: 'inactive',
+    activeOverlay: null,
+    sortBy: 'comprehensive',
+    // The joined-view figures (cashback total/breakdown, 4 progress cells,
+    // pool participation count + estimate) are now DERIVED from state.merchants
+    // at render time — see computeDerivedStats() below.
+    // hasShichi (试吃官) and hasPool (优质评价 瓜分奖池) determine chain length:
+    //   only 霸王餐:               signed → reward_received  (skip ordered/reviewed/sharing)
+    //   霸王餐 + 试吃官:           signed → ordered → reward_received  (skip reviewed/sharing)
+    //   霸王餐 + 试吃官 + 优质评价: full chain through sharing
+    merchants: [
+      { id: 'merchant-01', status: 'not_signed', savings: '7.5',  cashbackRate: 15, distance: 3.0, rating: 4.8, monthlySales: 200,  minOrder: 20,  hasShichi: true,  hasPool: true  },
+      { id: 'merchant-02', status: 'not_signed', savings: '22.1', cashbackRate: 8,  distance: 1.2, rating: 4.9, monthlySales: 999,  minOrder: 100, hasShichi: true,  hasPool: true  },
+      { id: 'merchant-03', status: 'not_signed', savings: '4.4',  cashbackRate: 20, distance: 0.8, rating: 4.8, monthlySales: 5000, minOrder: 15,  hasShichi: false, hasPool: false },
+      { id: 'merchant-04', status: 'not_signed', savings: '15.3', cashbackRate: 10, distance: 2.4, rating: 4.7, monthlySales: 800,  minOrder: 50,  hasShichi: true,  hasPool: true  },
+      { id: 'merchant-05', status: 'not_signed', savings: '5.4',  cashbackRate: 12, distance: 1.5, rating: 4.6, monthlySales: 3000, minOrder: 25,  hasShichi: true,  hasPool: false },
+      { id: 'merchant-06', status: 'not_signed', savings: '6.2',  cashbackRate: 10, distance: 4.1, rating: 4.9, monthlySales: 1500, minOrder: 20,  hasShichi: true,  hasPool: true  },
+    ],
+  };
+
+  function setState(patch) {
+    Object.assign(state, patch);
+    render();
+  }
+
+  function getVisibleMerchants() {
+    const m = state.merchants;
+    switch (state.sortBy) {
+      case 'cashback': return [...m].sort((a, b) => b.cashbackRate - a.cashbackRate);
+      case 'distance': return [...m].sort((a, b) => a.distance - b.distance);
+      case 'rating':   return [...m].sort((a, b) => b.rating - a.rating);
+      case 'sales':    return [...m].sort((a, b) => b.monthlySales - a.monthlySales);
+      case 'rewards':  return m.filter(x => x.hasPool);
+      default:         return m; // comprehensive — original order
+    }
+  }
+
+  function renderSortTabs() {
+    document.querySelectorAll('.sort-tab').forEach(tab => {
+      tab.dataset.active = (tab.dataset.tab === state.sortBy) ? 'true' : 'false';
+    });
+  }
+
+  function renderRulesCardVariant() {
+    const card = document.querySelector('.rules-card');
+    if (!card) return;
+    card.dataset.variant = state.userJoined ? 'joined' : 'not-joined';
+  }
+
+  // Derive the rules-card joined-view stats from current merchant statuses.
+  // Cashback / split ratio model is intentionally simple — sum the savings of
+  // merchants that fully received their reward, then split using the Figma sample
+  // ratio (≈ 0.658 / 0.342, matching ¥32.0 + ¥16.6 = ¥48.6).
+  const BAWANG_RATIO = 32.0 / 48.6; // ≈ 0.6584
+
+  function computeDerivedStats() {
+    const ms = state.merchants;
+    const stats = {
+      waitOrder:  ms.filter(x => x.status === 'signed').length,
+      waitReview: ms.filter(x => x.status === 'ordered').length,
+      waitReward: ms.filter(x => x.status === 'reviewed' || x.status === 'sharing').length,
+      rewarded:   ms.filter(x => x.status === 'reward_received').length,
+    };
+    const totalCashback = ms
+      .filter(x => x.status === 'reward_received')
+      .reduce((sum, x) => sum + parseFloat(x.savings), 0);
+    const bawangCashback = totalCashback * BAWANG_RATIO;
+    const shichiCashback = totalCashback - bawangCashback;
+    const poolJoined = ms.filter(x =>
+      (x.status === 'sharing' || x.status === 'reward_received') && x.hasPool
+    ).length;
+    // Heuristic estimate (matches Figma sample ratio: ¥12.3 / 2 = ¥6.15 per join)
+    const poolEstimate = poolJoined * 6.15;
+
+    return {
+      cashbackTotal:  totalCashback.toFixed(1),
+      cashbackBawang: bawangCashback.toFixed(1),
+      cashbackShichi: shichiCashback.toFixed(1),
+      waitOrder:  stats.waitOrder,
+      waitReview: stats.waitReview,
+      waitReward: stats.waitReward,
+      rewarded:   stats.rewarded,
+      poolJoinCount: poolJoined,
+      poolEstimate:  poolEstimate.toFixed(1),
+    };
+  }
+
+  function renderBoundValues() {
+    const stats = computeDerivedStats();
+    const bindings = {
+      remainingTodaySignups: state.remainingTodaySignups,
+      cashbackTotal:  stats.cashbackTotal,
+      cashbackBawang: stats.cashbackBawang,
+      cashbackShichi: stats.cashbackShichi,
+      waitOrder:      stats.waitOrder,
+      waitReview:     stats.waitReview,
+      waitReward:     stats.waitReward,
+      rewarded:       stats.rewarded,
+      poolJoinCount:  stats.poolJoinCount,
+      poolEstimate:   stats.poolEstimate,
+    };
+    document.querySelectorAll('[data-bind]').forEach(el => {
+      const key = el.dataset.bind;
+      if (bindings[key] != null) el.textContent = String(bindings[key]);
+    });
+  }
+
+  function renderMerchantStatuses() {
+    // Sync data-status + per-merchant bound values (savings amount) from state
+    state.merchants.forEach(m => {
+      const card = document.querySelector(`.merchant-card[data-merchant-id="${m.id}"]`);
+      if (!card) return;
+      card.dataset.status = m.status;
+      // Multiple variants render savings (ordered + reward_received), update them all
+      card.querySelectorAll('[data-bind-savings]').forEach(el => {
+        el.textContent = '¥' + m.savings;
+      });
+    });
+  }
+
+  function renderMerchantCards() {
+    const container = document.querySelector('.merchant-cards');
+    if (!container) return;
+    const all = Array.from(container.querySelectorAll('.merchant-card'));
+    const byId = Object.fromEntries(all.map(li => [li.dataset.merchantId, li]));
+    const visible = getVisibleMerchants();
+    const visibleIds = new Set(visible.map(m => m.id));
+
+    // Hide cards not in current view
+    all.forEach(li => {
+      li.style.display = visibleIds.has(li.dataset.merchantId) ? '' : 'none';
+    });
+
+    // Reorder by appending in target order
+    visible.forEach(m => container.appendChild(byId[m.id]));
+  }
+
+  function render(opts) {
+    opts = opts || {};
+    renderSortTabs();
+    renderRulesCardVariant();
+    renderBoundValues();
+    renderMerchantStatuses();
+    const container = document.querySelector('.merchant-cards');
+    if (!container) return;
+    // Skip reorder fade when not needed (e.g., sign-up update doesn't change order)
+    if (opts.reorder === false) {
+      renderMerchantCards();
+      return;
+    }
+    container.dataset.sorting = 'true';
+    window.setTimeout(() => {
+      renderMerchantCards();
+      window.requestAnimationFrame(() => {
+        container.dataset.sorting = 'false';
+      });
+    }, 80);
+  }
+
+  // Tracks the merchant whose toast is in flight (single-flight: only one toast at a time)
+  let pendingToastMerchantId = null;
+
+  // Vertical anchor for toast center, expressed as a fraction of the visible
+  // phone-frame viewport (0 = top, 1 = bottom). Tweak here to move all toasts.
+  const TOAST_VERTICAL_RATIO = 0.78;
+
+  // Centralized toast text map — add a row here when a new toast type is introduced
+  const TOAST_TEXTS = {
+    order:         '正在前往「下单页」……',
+    comment:       '正在前往「评价页」……',
+    progress:      '发奖进度：评价审核通过，等待周一发奖！',
+    participation: '正在前往「我的参与记录」……',
+    pool_detail:   '预计金额每日上午10:00更新',
+    withdrawal:    '正在跳转「提现页」……',
+  };
+
+  function showToast(type) {
+    const toast = document.querySelector('.toast-overlay');
+    const frame = document.querySelector('.phone-frame');
+    if (!toast || !frame) return;
+    const content = toast.querySelector('.toast-overlay__content');
+    if (content) content.textContent = TOAST_TEXTS[type] || '';
+    toast.dataset.toastType = type;
+    // Compute position relative to the visible portion of the phone-frame
+    // (in browser-viewport coordinates because the toast is position: fixed).
+    // This keeps the toast pinned to the viewport even if the user scrolls
+    // the phone-frame during the toast's lifetime.
+    const r = frame.getBoundingClientRect();
+    const visibleTop    = Math.max(0, r.top);
+    const visibleBottom = Math.min(window.innerHeight, r.bottom);
+    const visibleHeight = visibleBottom - visibleTop;
+    toast.style.top  = (visibleTop + visibleHeight * TOAST_VERTICAL_RATIO) + 'px';
+    toast.style.left = (r.left + r.width / 2) + 'px';
+    state.activeOverlay = type;
+    // Force reflow before adding data-visible to ensure CSS transition fires
+    void toast.offsetWidth;
+    toast.dataset.visible = 'true';
+  }
+
+  function hideToast() {
+    const toast = document.querySelector('.toast-overlay');
+    if (!toast) return;
+    toast.dataset.visible = 'false';
+    if (state.activeOverlay === toast.dataset.toastType) state.activeOverlay = null;
+  }
+
+  // ===== Modal overlay (true bottom-sheet, click backdrop to dismiss) =====
+  let modalClosingTimeoutId = null;
+
+  function showModal(type) {
+    const modal = document.querySelector(`.modal-overlay[data-modal-type="${type}"]`);
+    const frame = document.querySelector('.phone-frame');
+    if (!modal || !frame) return;
+    // Position relative to the visible phone-frame area in browser viewport
+    const r = frame.getBoundingClientRect();
+    modal.style.top    = r.top + 'px';
+    modal.style.left   = r.left + 'px';
+    modal.style.width  = r.width + 'px';
+    modal.style.height = r.height + 'px';
+    // Lock the phone-frame's own scroll while modal is open
+    frame.dataset.scrollLocked = 'true';
+    state.activeOverlay = type;
+    modal.removeAttribute('hidden');
+    delete modal.dataset.closing;
+    void modal.offsetWidth; // force reflow so the transition fires
+    modal.dataset.visible = 'true';
+  }
+
+  function hideModal() {
+    const modal = document.querySelector('.modal-overlay[data-visible="true"]');
+    const frame = document.querySelector('.phone-frame');
+    if (!modal) return;
+    delete modal.dataset.visible;
+    modal.dataset.closing = 'true';
+    if (modalClosingTimeoutId) window.clearTimeout(modalClosingTimeoutId);
+    modalClosingTimeoutId = window.setTimeout(() => {
+      delete modal.dataset.closing;
+      modal.setAttribute('hidden', '');
+      if (frame) delete frame.dataset.scrollLocked;
+      state.activeOverlay = null;
+      modalClosingTimeoutId = null;
+    }, 200);
+  }
+
+  function handleGoToOrder(merchantId) {
+    const m = state.merchants.find(x => x.id === merchantId);
+    if (!m || m.status !== 'signed') return;
+    if (pendingToastMerchantId) return; // a toast is already in flight — ignore further clicks
+    pendingToastMerchantId = merchantId;
+    showToast('order');
+    window.setTimeout(() => {
+      hideToast();
+      // If 试吃官 activity exists, continue to ordered (user can review next).
+      // Otherwise the chain ends here — jump straight to terminal reward_received.
+      m.status = m.hasShichi ? 'ordered' : 'reward_received';
+      pendingToastMerchantId = null;
+      render({ reorder: false });
+    }, 1500);
+  }
+
+  function handleGoToComment(merchantId) {
+    const m = state.merchants.find(x => x.id === merchantId);
+    if (!m || m.status !== 'ordered') return;
+    if (pendingToastMerchantId) return; // single-flight guard
+    pendingToastMerchantId = merchantId;
+    showToast('comment');
+    window.setTimeout(() => {
+      hideToast();
+      // If 优质评价 (瓜分奖池) activity exists, continue to reviewed.
+      // Otherwise the chain ends here — jump straight to terminal reward_received.
+      m.status = m.hasPool ? 'reviewed' : 'reward_received';
+      pendingToastMerchantId = null;
+      render({ reorder: false });
+    }, 1500);
+  }
+
+  function handleReReview(merchantId) {
+    const m = state.merchants.find(x => x.id === merchantId);
+    if (!m || m.status !== 'reviewed') return;
+    if (pendingToastMerchantId) return; // single-flight guard
+    pendingToastMerchantId = merchantId;
+    showToast('comment'); // reuse the same comment toast
+    window.setTimeout(() => {
+      hideToast();
+      m.status = 'sharing'; // simulate system judging the review as high-quality
+      pendingToastMerchantId = null;
+      render({ reorder: false });
+    }, 1500);
+  }
+
+  function handleViewProgress(merchantId) {
+    const m = state.merchants.find(x => x.id === merchantId);
+    if (!m || m.status !== 'sharing') return;
+    if (pendingToastMerchantId) return; // single-flight guard
+    pendingToastMerchantId = merchantId;
+    showToast('progress');
+    window.setTimeout(() => {
+      hideToast();
+      m.status = 'reward_received'; // simulate Monday payout completed
+      pendingToastMerchantId = null;
+      render({ reorder: false });
+    }, 1500);
+  }
+
+  function handleSignUp(merchantId) {
+    if (state.remainingTodaySignups <= 0) return; // daily quota exhausted — limit reached
+    const m = state.merchants.find(x => x.id === merchantId);
+    if (!m || m.status !== 'not_signed') return; // no-op if already signed
+    m.status = 'signed';
+    state.remainingTodaySignups -= 1;
+    const firstSignup = !state.userJoined;
+    if (firstSignup) {
+      state.userJoined = true;
+
+      const scroller = document.querySelector('.phone-frame');
+      const card = document.querySelector('.rules-card');
+      if (!card || !scroller) { render({ reorder: false }); return; }
+
+      // Capture pre-change geometry for manual scroll compensation
+      const scrollBefore = scroller.scrollTop;
+      const heightBefore = card.offsetHeight;
+      const cardBottomBefore = card.offsetTop + heightBefore;
+
+      card.dataset.transitioning = 'true';
+      window.setTimeout(() => {
+        render({ reorder: false });
+        // After variant swap, rules-card height changed. If the user had scrolled
+        // past it, shift scrollTop by the delta so content below stays in viewport.
+        const heightAfter = card.offsetHeight;
+        const delta = heightAfter - heightBefore;
+        if (delta !== 0 && scrollBefore >= cardBottomBefore) {
+          scroller.scrollTop = scrollBefore + delta;
+        }
+        card.dataset.transitioning = 'false';
+      }, 150);
+      return;
+    }
+    render({ reorder: false });
+  }
+
+  // ===== Event wiring (delegation on document) =====
+  document.addEventListener('click', (e) => {
+    // Card CTA dispatch based on current status:
+    //   not_signed      → handleSignUp        (立即报名)
+    //   signed          → handleGoToOrder     (去下单    → order toast    → ordered)
+    //   ordered         → handleGoToComment   (去评价    → comment toast  → reviewed)
+    //   reviewed        → handleReReview      (再次评价  → comment toast  → sharing)
+    //   sharing         → handleViewProgress  (查看进度  → progress toast → reward_received)
+    //   reward_received → no-op               (再来一单 终态)
+    const signUp = e.target.closest('.btn-sign-up');
+    if (signUp) {
+      const card = signUp.closest('.merchant-card');
+      if (!card) return;
+      const id = card.dataset.merchantId;
+      const m = state.merchants.find(x => x.id === id);
+      if (!m) return;
+      if (m.status === 'not_signed') handleSignUp(id);
+      else if (m.status === 'signed') handleGoToOrder(id);
+      else if (m.status === 'ordered') handleGoToComment(id);
+      else if (m.status === 'reviewed') handleReReview(id);
+      else if (m.status === 'sharing') handleViewProgress(id);
+      // reward_received: no-op (terminal)
+      return;
+    }
+    const action = e.target.closest('[data-action]');
+    if (action) {
+      handleAction(action.dataset.action, action, e);
+      return;
+    }
+    const tab = e.target.closest('.sort-tab');
+    if (tab) {
+      const t = tab.dataset.tab;
+      if (t && t !== state.sortBy) setState({ sortBy: t });
+      return;
+    }
+    const join = e.target.closest('.btn-join-activity');
+    if (join) {
+      const list = document.querySelector('.merchant-list');
+      if (list && list.scrollIntoView) {
+        list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+    // Top-right "详细规则" → open rules modal
+    const rules = e.target.closest('.hero__rules');
+    if (rules) {
+      showModal('rules');
+      return;
+    }
+  });
+
+  function handleAction(name, el, ev) {
+    // Modal close (backdrop click)
+    if (name === 'close-modal') {
+      hideModal();
+      return;
+    }
+    // Info-type toast triggers (no merchant association, just nav hint).
+    // Use a sentinel string in the single-flight guard so all toasts (info + merchant)
+    // remain mutually exclusive.
+    const INFO_TOASTS = {
+      'open-participation': 'participation',
+      'open-pool-detail':   'pool_detail',
+      'withdraw':           'withdrawal',
+    };
+    const toastType = INFO_TOASTS[name];
+    if (toastType) {
+      if (ev) ev.preventDefault(); // prevent href="#" scroll-to-top
+      if (pendingToastMerchantId) return; // single-flight guard
+      pendingToastMerchantId = '__info_' + toastType + '__';
+      showToast(toastType);
+      window.setTimeout(() => {
+        hideToast();
+        pendingToastMerchantId = null;
+      }, 1500);
+      return;
+    }
+  }
+
+  // Initialize on load
+  function initialRender() {
+    renderSortTabs();
+    renderRulesCardVariant();
+    renderBoundValues();
+    renderMerchantStatuses();
+  }
+  document.addEventListener('DOMContentLoaded', initialRender);
+  initialRender(); // also run synchronously in case script runs after DOM parsed
+})();
+</script>
+</body>
+</html>
